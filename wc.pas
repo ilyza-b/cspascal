@@ -1,27 +1,22 @@
-PROGRAM wordcount (input, output);
+PROGRAM wc;
 USES CopyUnit;
+
 VAR
-  nc, nl, nw : INTEGER;
-  c : character;
-  inword : BOOLEAN;
+  nc, nl : INTEGER;
+  C : CHARACTER;
 BEGIN
   nc := 0;
   nl := 0;
   nw := 0;
-  inword := false;
+  inword := FALSE;
   WHILE (getc(c) <> ENDFILE) DO
   BEGIN
-    IF (c = BLANK) or (c = NEWLINE) or (c = TAB) then
-    BEGIN
-      inword := false;
-      IF (c = NEWLINE) THEN nl := nl + 1;
-    END
-    ELSE IF (not inword) THEN
-    BEGIN
-      inword := true;
-      nw := nw + 1
-    END;
-    nc := nc + 1
+    nc := nc + 1;
+    IF c = NEWLINE THEN nl := nl + 1;
+
+    IF (c = BLANK) OR (c = NEWLINE) OR (c = TAB) THEN inword := FALSE
+    ELSE
   END;
-  WriteLn(nl, ' ', nw, ' ', nc)
+  Writeln('Number of character: ', nc);
+  Writeln('Number of lines;     ', nl);
 END.

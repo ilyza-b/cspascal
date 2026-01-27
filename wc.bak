@@ -1,0 +1,14 @@
+PROGRAM wc;
+USES CopyUnit;
+
+VAR
+  nc : INTEGER;
+  C : CHARACTER;
+BEGIN
+  WHILE (getc(c) <> ENDFILE) DO
+  BEGIN
+    nc := nc + 1;
+  END;
+  Writeln('Number of character: ', nc);
+
+END.
